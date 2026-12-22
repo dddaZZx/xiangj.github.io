@@ -76,7 +76,7 @@ class DefaultTool {
                 
                 <!-- 按钮组 -->
                 <div class="button-group">
-                    <button class="reset-button" disabled>RESET</button>
+                    <button class="reset-button" disabled>Reset</button>
                     <button class="export-button" disabled>Save Filter</button>
                 </div>
                 

@@ -18,7 +18,7 @@ class JL_CAM_Tool {
         // 界面渲染已移到 JL_CAM_ColorControls 中
         // 这里可以添加其他核心功能的初始化
     }
-    
+
     onImageUpload(img) {
         this.imgWidth = img.width;
         this.imgHeight = img.height;
@@ -51,7 +51,7 @@ class JL_CAM_Tool {
     
     applyFilters() {
         if (!this.processedPixels) return;
-    
+
         const imageData = this.ctx.getImageData(0, 0, this.imgWidth, this.imgHeight);
         const pixels = imageData.data;
         pixels.set(this.processedPixels);
@@ -340,7 +340,10 @@ class JL_CAM_Tool {
         const file = event.target.files[0];
         if (!file) return;
         event.target.value = '';
-
+        if (/\.cube$/i.test(file.name)) {
+            this.handleCubeImport(file);
+            return;
+        }
         const reader = new FileReader();
         reader.onload = (e) => {
             try {
@@ -363,6 +366,9 @@ class JL_CAM_Tool {
                     filterData.colorCorrectionMatrix,
                     filterData.segDLookupMatrix
                 );
+
+                // 未上传图片时，自动加载预设预览图以展示滤镜效果
+                if (window.loadPresetImage) window.loadPresetImage();
                 
                 console.log("Filter applied successfully");
             } catch (error) {
@@ -377,6 +383,30 @@ class JL_CAM_Tool {
         };
         
         reader.readAsText(file);
+    }
+
+    // .cube 3D LUT -> 拟合 7 个滑块（算法在 JL_CAM_LUT.js），滑块驱动预览与导出
+    async handleCubeImport(file) {
+        try {
+            const res = window.JL_CAM_LUT.fit(await file.text());
+            const p = res.params;
+            this.updateControls({
+                brightness: p.brightness,
+                contrast: p.contrast,
+                saturation: p.saturation,
+                hue: p.hue,
+                gammaR: p.gammaR,
+                gammaG: p.gammaG,
+                gammaB: p.gammaB,
+                grain: 0,
+                effect: 'custom'
+            });
+            if (window.showLutHint) window.showLutHint();
+            if (window.loadPresetImage) window.loadPresetImage();
+        } catch (err) {
+            console.error('Cube import failed:', err);
+            alert('Cube 导入失败: ' + err.message);
+        }
     }
 
     parseFilterData(content) {

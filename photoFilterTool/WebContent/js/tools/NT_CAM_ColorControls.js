@@ -105,8 +105,8 @@ class NT_CAM_ColorControls {
                 <!-- Button group -->
                 <div class="button-group">
                     <button id="importButton" class="import-button">Load Filter</button>
-                    <input type="file" id="fltfileInput" accept=".flt" style="display: none;">
-                    <button id="resetButton" class="reset-button">RESET</button>
+                    <input type="file" id="fltfileInput" accept=".flt,.cube" style="display: none;">
+                    <button id="resetButton" class="reset-button">Reset</button>
                     <button id="exportButton" class="export-button">Save Filter</button>
                 </div>
             </div>
@@ -169,19 +169,6 @@ class NT_CAM_ColorControls {
 
         const exportButton = this.container.querySelector('#exportButton');
         exportButton.addEventListener('click', () => this.tool.handleExport());
-
-        // 折叠区域箭头切换
-        const details = this.container.querySelector('.collapsible-section');
-        const arrow = this.container.querySelector('.collapsible-arrow');
-        details.addEventListener('toggle', () => {
-            if (details.open) {
-                arrow.classList.remove('fa-chevron-up');
-                arrow.classList.add('fa-chevron-down');
-            } else {
-                arrow.classList.remove('fa-chevron-down');
-                arrow.classList.add('fa-chevron-up');
-            }
-        });
     }
 
     resetAllSliders() {

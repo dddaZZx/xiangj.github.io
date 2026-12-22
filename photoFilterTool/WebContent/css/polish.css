@@ -1,0 +1,468 @@
+/* =====================================================================
+ * polish.css — 参考 DeepSeek Harness 的层级版式（加载于最后覆盖基础样式）
+ * 品牌字标 → 按钮式相机选择 → 工作区式扁平列表
+ * ===================================================================== */
+
+:root {
+  --primary-color: #7c6cf0;
+  --secondary-color: #a99bff;
+  --dark-bg: #14161c;
+  --darker-bg: #0d0f14;
+  --light-text: #f4f5f9;
+  --muted-text: #9299ab;
+  --accent-color: #4bd6c5;
+  --border-radius: 14px;
+  --box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+}
+
+/* ---------- 全局字体与渲染 ---------- */
+body {
+  font-family: "Segoe UI", "SF Pro Display", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(1000px 700px at 8% -6%, rgba(255, 255, 255, 0.03), transparent 58%),
+    linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+}
+
+.container { background: transparent; }
+
+/* ---------- 面板 ---------- */
+.left-panel,
+.right-panel {
+  background: rgba(19, 20, 23, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 品牌字标：FILTER TUNER（全大写 + 宽字距，无图标） ---------- */
+.left-panel .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.36em;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-family: "Segoe UI", "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--light-text);
+}
+.title-muted { color: rgba(244, 245, 249, 0.78); font-weight: 500; }
+.title-strong { color: #fff; font-weight: 700; }
+.left-panel .section-title::after { display: none; }
+.preview-title-wrapper::after { display: none; }
+.header { margin-bottom: 12px; }
+
+/* ---------- 相机类型选择：像“新会话”那样的通栏按钮式控件 ---------- */
+.tool-selector {
+  margin-bottom: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.tool-selector select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 42px;
+  padding: 0 36px 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  color: var(--light-text);
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8f9a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px;
+}
+.tool-selector select:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.tool-selector select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+.tool-selector select option {
+  background: #171a22;
+  color: var(--light-text);
+}
+
+/* ---------- 折叠栏：工作区式扁平列表（无边框盒，仅细分隔线） ---------- */
+.collapsible-section {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+  overflow: visible;
+}
+.collapsible-section + .collapsible-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.collapsible-header {
+  height: 40px;
+  margin-right: 8px;
+  padding: 0 2px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #e9ebf0;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.collapsible-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--light-text);
+}
+.collapsible-arrow { color: #6f7380; margin-right: 4px; }
+
+/* 箭头：单一 chevron，最短路径旋转（折叠→右，展开→下） */
+.collapsible-arrow { transition: transform 0.22s ease; }
+.collapsible-section[open] .collapsible-arrow { transform: rotate(0deg); }
+.collapsible-section:not([open]) .collapsible-arrow { transform: rotate(-90deg); }
+
+/* ---------- 颜色滑杆（细轨 + 小圆点，保留紫色点缀） ---------- */
+.slider-group { margin-bottom: 13px; }
+.slider-label {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin-bottom: 7px;
+}
+.slider-label span:last-child {
+  min-width: 34px;
+  text-align: right;
+  color: var(--light-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.slider {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+.slider::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--primary-color);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+}
+.slider:hover::-webkit-slider-thumb { background: var(--secondary-color); }
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--primary-color);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 自绘悬浮滚动条（overlay，不占位） ---------- */
+.scroll-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#tool-container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#tool-container::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.scroll-thumb {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  width: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  cursor: pointer;
+}
+.scroll-thumb.visible { opacity: 1; }
+
+/* ---------- 预设按钮（中性灰，不再七彩） ---------- */
+.filter-template-btn {
+  border-radius: 8px;
+  padding: 9px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--light-text);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+  transform: none;
+}
+.filter-template-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+.filter-template-btn:active { transform: none; }
+
+/* ---------- 底部按钮（常驻 + 中性灰，主操作用白色实底） ---------- */
+.tool-footer {
+  flex: 0 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.tool-footer .button-group { margin: 0; }
+
+.button-group { gap: 10px; }
+.button-group button {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  box-shadow: none;
+}
+.button-group button::after { display: none; }
+
+.import-button,
+.reset-button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--muted-text);
+}
+.import-button:hover:not(:disabled),
+.reset-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: none;
+}
+
+.button-group .export-button {
+  background: rgba(124, 108, 240, 0.16);
+  border: 1px solid rgba(124, 108, 240, 0.32);
+  color: #cfc6ff;
+  font-weight: 500;
+}
+.button-group .export-button:hover:not(:disabled) {
+  background: rgba(124, 108, 240, 0.24);
+  border-color: rgba(124, 108, 240, 0.46);
+  color: #eae5ff;
+  box-shadow: none;
+}
+
+/* ---------- 上传按钮（中性灰按钮，同“新会话”语言） ---------- */
+.upload-button {
+  border-radius: 10px;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--light-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.upload-button:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+/* ---------- 预览图下方提示文本（固定占位高度，内容变化不位移） ---------- */
+.tool-hint {
+  flex: 0 0 auto;
+  height: 46px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted-text);
+  opacity: 0.72;
+  letter-spacing: 0.1px;
+}
+.tool-hint.lut { color: #e8c88a; opacity: 0.9; }
+
+/* ---------- 预览画布 ---------- */
+.canvas-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+#image-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-size: 18%;
+}
+#image-canvas-original {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  background-color: var(--darker-bg);
+  object-fit: contain;
+}
+
+/* ---------- 分屏对比：分割线 + 手柄 ---------- */
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 2;
+  cursor: ew-resize;
+  transform: translateX(-1px);
+  display: none;
+}
+.ba-divider.visible { display: block; }
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(30, 32, 40, 0.92);
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- 分屏/原图 提示文本（淡色，临时显示） ---------- */
+.ba-hint {
+  position: absolute;
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(0, 0, 0, 0.34);
+  padding: 3px 10px;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.ba-hint.visible { opacity: 1; }
+
+/* ---------- 对比按钮（中性灰） ---------- */
+#compare-btn {
+  background: rgba(19, 20, 23, 0.85);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #d7d9df;
+}
+#compare-btn:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+#compare-btn.active {
+  background: rgba(124, 108, 240, 0.32);
+  border-color: rgba(124, 108, 240, 0.65);
+  color: #fff;
+}
+
+/* ---------- 预览图左右切换按钮（悬停时淡入） ---------- */
+.preview-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 22, 28, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.canvas-container.has-image:hover .preview-nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+.preview-prev { left: 14px; }
+.preview-next { right: 14px; }
+.preview-nav:hover {
+  background: rgba(124, 108, 240, 0.40);
+  border-color: rgba(124, 108, 240, 0.55);
+  color: #fff;
+}
+
+/* ---------- 加载等待动画 ---------- */
+.preview-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 15, 20, 0.4);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.preview-loading.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- 图片序号提示（临时显示，淡色） ---------- */
+.preview-counter {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 3px 12px;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.preview-counter.visible { opacity: 1; }
+
+/* ---------- 上传按钮禁用态 ---------- */
+.upload-button.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}

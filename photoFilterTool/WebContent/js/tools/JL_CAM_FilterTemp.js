@@ -396,10 +396,9 @@ class JL_CAM_FilterTemp {
             <details class="collapsible-section filter-temp-section">
                 <summary class="collapsible-header">
                     <div style="display: flex; align-items: center; gap: 10px;">
-                        <span>Filter template</span>
+                        <span>Filter Template</span>
                     </div>
-                    <!-- 修改为朝上（默认折叠，与NT一致） -->
-                    <i class="fas fa-chevron-up collapsible-arrow"></i>
+                    <i class="fas fa-chevron-down collapsible-arrow"></i>
                 </summary>
                 <div class="filter-template-buttons">
                     ${filterButtonsHtml}
@@ -411,23 +410,8 @@ class JL_CAM_FilterTemp {
         this.container.insertAdjacentHTML('afterbegin', filterTempHtml);
     }
 
-    // 初始化事件监听（按钮点击应用滤镜+图标类名切换）
+    // 初始化事件监听（按钮点击应用滤镜）
     initEventListeners() {
-        // 折叠箭头切换逻辑：改为与NT一致
-        const details = this.container.querySelector('.filter-temp-section');
-        const arrow = details.querySelector('.collapsible-arrow');
-        details.addEventListener('toggle', () => {
-            if (details.open) {
-                // 展开状态 → 显示朝下的图标 (与NT一致)
-                arrow.classList.remove('fa-chevron-up');
-                arrow.classList.add('fa-chevron-down');
-            } else {
-                // 折叠状态 → 显示朝上的图标 (与NT一致)
-                arrow.classList.remove('fa-chevron-down');
-                arrow.classList.add('fa-chevron-up');
-            }
-        });
-
         // 滤镜按钮点击事件：应用对应参数到Color Controls并刷新图片
         const filterButtons = this.container.querySelectorAll('.filter-template-btn');
         filterButtons.forEach(btn => {

@@ -119,8 +119,8 @@ class JL_CAM_ColorControls {
                 <!-- Button group -->
                 <div class="button-group">
                     <button id="loadButton" class="import-button">Load Filter</button>
-                    <input type="file" id="filterUpload" accept=".flt" style="display: none;">
-                    <button id="resetButton" class="reset-button">RESET</button>
+                    <input type="file" id="filterUpload" accept=".flt,.cube" style="display: none;">
+                    <button id="resetButton" class="reset-button">Reset</button>
                     <button id="exportButton" class="export-button">Save Filter</button>
                 </div>
             </div>
@@ -165,21 +165,6 @@ class JL_CAM_ColorControls {
         const filterUpload = this.container.querySelector('#filterUpload');
         loadButton.addEventListener('click', () => filterUpload.click());
         filterUpload.addEventListener('change', (e) => this.tool.handleFilterUpload(e));
-
-        // 折叠区域箭头切换逻辑：改为与NT一致
-        const details = this.container.querySelector('.color-controls-section');
-        const arrow = details.querySelector('.collapsible-arrow');
-        details.addEventListener('toggle', () => {
-            if (details.open) {
-                // 展开状态 → 显示朝下的图标 (与NT一致)
-                arrow.classList.remove('fa-chevron-up');
-                arrow.classList.add('fa-chevron-down');
-            } else {
-                // 折叠状态 → 显示朝上的图标 (与NT一致)
-                arrow.classList.remove('fa-chevron-down');
-                arrow.classList.add('fa-chevron-up');
-            }
-        });
     }
 
     updateValue(control, display) {

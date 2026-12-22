@@ -21,7 +21,7 @@ class NT_CAM_Tool {
         // 界面渲染已移到 NT_CAM_ColorControls 中
     }
 
-    onImageUpload(img) {
+    onImageUpload(img, tag, keepParams) {
         // 保持原始图片尺寸
         this.imgWidth = img.width;
         this.imgHeight = img.height;
@@ -39,9 +39,13 @@ class NT_CAM_Tool {
             this.originalImageData.height
         );
 
-        // 重置所有滑条和LUT表
-        this.colorControls.resetAllSliders();
-        this.resetLUT();
+        // 仅用户上传时重置滑条/LUT；切换预览图时保留当前滤镜
+        if (!keepParams) {
+            this.colorControls.resetAllSliders();
+            this.resetLUT();
+        } else {
+            this.applyAllAdjustments();
+        }
     }
 
     applyAllAdjustments() {
@@ -329,8 +333,14 @@ class NT_CAM_Tool {
     // FLT文件导入处理 (仅保留解析逻辑，UI更新交给ColorControls)
     handleFltImport(event) {
         const file = event.target.files[0];
-        if (!file || !file.name.endsWith('.flt')) {
-            console.warn('请选择.flt文件');
+        if (!file) return;
+        // .cube 走 3D LUT 拟合导入
+        if (/\.cube$/i.test(file.name)) {
+            this.handleCubeImport(file).finally(() => { event.target.value = ''; });
+            return;
+        }
+        if (!file.name.endsWith('.flt')) {
+            console.warn('请选择 .flt 或 .cube 文件');
             return;
         }
 
@@ -346,10 +356,28 @@ class NT_CAM_Tool {
             this.updateRGBLUT();
             this.applyAllAdjustments();
 
+            // 未上传图片时，自动加载预设预览图以展示滤镜效果
+            if (window.loadPresetImage) window.loadPresetImage();
+
             // 重置文件输入
             event.target.value = '';
         };
         reader.readAsText(file);
+    }
+
+    // .cube 3D LUT -> 拟合 7 个滑块（算法在 NT_CAM_LUT.js）
+    async handleCubeImport(file) {
+        try {
+            const res = window.NT_CAM_LUT.fit(await file.text());
+            this.colorControls.setControlValues(res.params);
+            this.updateRGBLUT();
+            this.applyAllAdjustments();
+            if (window.showLutHint) window.showLutHint();
+            if (window.loadPresetImage) window.loadPresetImage();
+        } catch (err) {
+            console.error('Cube import failed:', err);
+            alert('Cube 导入失败: ' + err.message);
+        }
     }
 
     // 解析FLT文件

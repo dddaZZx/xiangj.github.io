@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filter Studio</title>
+    <title>Filter Tuner</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/tool-specific.css">  <!-- 工具特定样式 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/polish.css">  <!-- 高级感微调 -->
 </head>
 <body>
     <div class="container">
         <div class="left-panel">
             <div class="header">
                 <h2 class="section-title">
-                    <i class="fas fa-sliders-h"></i> Filter Customization
+                    <span class="title-muted">FILTER</span><span class="title-strong">TUNER</span>
                 </h2>
             </div>
             
@@ -22,23 +23,29 @@
                     <option value="default" disabled selected>Select a tool...</option>
                     <option value="JL-Cam">JL Camera Tool</option>
                     <option value="NT-Cam">NT Camera Tool</option>
+                    <option value="GPCV-Cam">GPCV Camera Tool</option>
                 </select>
             </div>
             
-            <div id="tool-container">
-                <!-- Tool content will be loaded here dynamically -->
-                <div class="empty-state">
-                    <i class="fas fa-camera-retro"></i>
-                    <p>Select a tool to start editing</p>
+            <div class="scroll-wrap" id="scroll-wrap">
+                <div id="tool-container">
+                    <!-- Tool content will be loaded here dynamically -->
+                    <div class="empty-state">
+                        <i class="fas fa-camera-retro"></i>
+                        <p>Select a tool to start editing</p>
+                    </div>
                 </div>
+                <div class="scroll-thumb" id="scroll-thumb"></div>
             </div>
+
+            <div id="tool-footer" class="tool-footer"></div>
         </div>
         
         <div class="right-panel">
             <div class="preview-header">
                 <div class="preview-title-wrapper">
                     <div class="upload-controls">
-                        <input type="file" id="image-upload" accept="image/*">
+                        <input type="file" id="image-upload" accept="image/*,video/*,.mov,.mp4,.avi">
                         <label for="image-upload" class="upload-button">
                             <i class="fas fa-cloud-upload-alt"></i> Upload Image
                         </label>
@@ -54,20 +61,36 @@
                             <p>No image selected</p>
                         </div>
                     </div>
+                    <canvas id="image-canvas-original"></canvas>
                     <canvas id="image-canvas"></canvas>
+                    <div class="ba-divider" id="ba-divider"><span class="ba-handle"><i class="fas fa-arrows-alt-h"></i></span></div>
+                    <div class="preview-loading" id="preview-loading"><i class="fas fa-spinner fa-spin"></i></div>
+                    <div class="preview-counter" id="preview-counter"></div>
+                    <div class="ba-hint ba-hint-effect" id="ba-hint-effect">Effect</div>
+                    <div class="ba-hint ba-hint-original" id="ba-hint-original">Original</div>
+                    <button class="preview-nav preview-prev" id="preview-prev" type="button" aria-label="上一张"><i class="fas fa-chevron-left"></i></button>
+                    <button class="preview-nav preview-next" id="preview-next" type="button" aria-label="下一张"><i class="fas fa-chevron-right"></i></button>
                 </div>
 
-                <!-- 新增：悬浮对比工具栏 -->
+                <!-- 悬浮对比工具栏 -->
                 <div class="compare-toolbar">
-                    <button id="compare-btn" title="按住对比原图">
-                        <i class="fas fa-eye"></i>
+                    <button id="compare-btn" title="分屏对比（原图/效果图）">
+                        <i class="fas fa-columns"></i>
                     </button>
                 </div>
             </div>
+
+            <!-- 提示文本（固定占位高度，避免出现/消失时页面位移） -->
+            <div class="tool-hint" id="tool-hint" aria-live="polite"></div>
         </div>
     </div>
 
     <!-- 脚本加载顺序：先加载依赖，最后加载核心工具 -->
+    <script src="js/gp_filter.js"></script>
+    <script src="js/media.js"></script>
+    <script src="js/tools/NT_CAM_LUT.js"></script>
+    <script src="js/tools/JL_CAM_LUT.js"></script>
+    <script src="js/tools/GPCV_Camera_LUT.js"></script>
     <script src="js/tools/default-tool.js"></script>
     <script src="js/tools/NT_CAM_Tool.js"></script>
     <script src="js/tools/NT_CAM_ColorControls.js"></script>
@@ -76,6 +99,10 @@
     <script src="js/tools/JL_CAM_Tool.js"></script>
     <script src="js/tools/JL_CAM_FilterTemp.js"></script>
     <script src="js/tools/JL_CAM_ColorControls.js"></script>
+    <script src="js/tools/GPCV_Camera_Tool.js"></script>
+    <script src="js/preset-image.js"></script>
+    <script src="js/preview-images.js"></script>
+    <script src="js/scrollbar.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
